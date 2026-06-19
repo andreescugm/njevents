@@ -146,8 +146,11 @@ function readPersistedState() {
 }
 
 function mergeById<T extends { id: string }>(items: T[] | undefined, defaults: T[]) {
-  if (!items) return defaults;
-  return items.map((item) => ({ ...defaults.find((defaultItem) => defaultItem.id === item.id), ...item } as T));
+  if (!items || items.length === 0) return defaults;
+  const itemMap = new Map(items.map((item) => [item.id, item]));
+  const mergedDefaults = defaults.map((defaultItem) => ({ ...defaultItem, ...itemMap.get(defaultItem.id) } as T));
+  const customItems = items.filter((item) => !defaults.some((defaultItem) => defaultItem.id === item.id));
+  return [...mergedDefaults, ...customItems];
 }
 
 function normalizeWorkers(items: Worker[]) {
