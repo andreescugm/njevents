@@ -404,6 +404,7 @@ function Login({ onLogin }: { onLogin: (username: string, password: string) => v
         <div className="brand large"><div className="brand-mark">NJ</div><div><strong>NJevents</strong><span>CRM interno</span></div></div>
         <h1>Operativa integral para eventos premium</h1>
         <p>Centraliza leads, presupuestos, producción, equipo, proveedores y seguimiento en una única herramienta.</p>
+        <p className="login-tagline">«No hay una segunda oportunidad de causar una primera buena impresión.»</p>
         <div className="login-fields">
           <label>Usuario<input value={username} onChange={(event) => setUsername(event.target.value)} autoComplete="username" /></label>
           <label>Contraseña<input value={password} onChange={(event) => setPassword(event.target.value)} type="password" autoComplete="current-password" /></label>
